@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="20.2.8.0" Ref="1" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v20.2" Name="HierarchicalMassBudgetReport" DisplayName="Hierarchical Mass Budget Report" ScriptsSource="private void Detail_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e) 
+{
+	var detailBand = sender as DetailBand;
+
+	if ((bool)this.Parameters[&quot;ResetDrilldown&quot;].Value) 
+	{
+
+		if (detailBand != null) 
+		{
+			detailBand.DrillDownExpanded = (bool)this.Parameters[&quot;DrilldownExpanded&quot;].Value;
+		}
+
+		var groupHeaderBand = sender as GroupHeaderBand;
+		if (groupHeaderBand != null) 
+		{
+			groupHeaderBand.DrillDownExpanded = (bool)this.Parameters[&quot;DrilldownExpanded&quot;].Value;
+		}
+	}
+}
+
+private void HierarchicalMassBudgetReport_ParametersRequestSubmit(object sender, DevExpress.XtraReports.Parameters.ParametersRequestEventArgs e) 
+{
+	this.Parameters[&quot;ResetDrilldown&quot;].Value = true;
+}
+
+private void HierarchicalMassBudgetReport_AfterPrint(object sender, System.EventArgs e) 
+{
+	this.Parameters[&quot;ResetDrilldown&quot;].Value = false;
+}" Margins="50, 50, 50, 50" PaperKind="A4" PageWidth="827" PageHeight="1169" Version="20.2" DataMember="MassBudgetData" RequestParameters="false">
+  <Bands>
+    <!-- Report Header Band -->
+    <Item1 Ref="2" ControlType="ReportHeaderBand" Name="ReportHeader" HeightF="120">
+      <Controls>
+        <!-- Title -->
+        <Item1 Ref="3" ControlType="XRLabel" Name="lblTitle" LocationFloat="0, 10" SizeF="727, 35" Font="Arial, 18pt, style=Bold" TextAlignment="TopCenter">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="?ReportTitle" />
+          </ExpressionBindings>
+        </Item1>
+        
+        <!-- Model Name -->
+        <Item2 Ref="4" ControlType="XRLabel" Name="lblModelName" LocationFloat="0, 50" SizeF="727, 20" Font="Arial, 10pt" TextAlignment="TopCenter">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'Engineering Model: ' + ?ModelName + ' | Option: ' + ?OptionName" />
+          </ExpressionBindings>
+        </Item2>
+        
+        <!-- Report Date -->
+        <Item3 Ref="5" ControlType="XRLabel" Name="lblDate" LocationFloat="0, 75" SizeF="727, 20" Font="Arial, 9pt" TextAlignment="TopCenter">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'Report Date: ' + FormatString('{0:dd MMMM yyyy}', ?ReportDate)" />
+          </ExpressionBindings>
+        </Item3>
+        
+        <!-- Margin Info -->
+        <Item4 Ref="6" ControlType="XRLabel" Name="lblMargin" LocationFloat="0, 95" SizeF="727, 20" Font="Arial, 9pt, style=Italic" TextAlignment="TopCenter">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'Applied Mass Margin: ' + ?MassMarginPercentage + '%'" />
+          </ExpressionBindings>
+        </Item4>
+      </Controls>
+    </Item1>
+    
+    <!-- Page Header Band -->
+    <Item2 Ref="7" ControlType="PageHeaderBand" Name="PageHeader" HeightF="40">
+      <Controls>
+        <!-- Column Headers -->
+        <Item1 Ref="8" ControlType="XRTable" Name="tblHeader" LocationFloat="0, 10" SizeF="727, 25" Borders="Bottom" BorderWidth="2" Font="Arial, 9pt, style=Bold" Padding="5,5,5,5">
+          <Rows>
+            <Item1 Ref="9" ControlType="XRTableRow" Name="rowHeader" Weight="1">
+              <Cells>
+                <Item1 Ref="10" ControlType="XRTableCell" Name="cellHeaderName" Text="Item Name" Weight="2" />
+                <Item2 Ref="11" ControlType="XRTableCell" Name="cellHeaderOwner" Text="Owner" Weight="0.5" TextAlignment="MiddleCenter" />
+                <Item3 Ref="12" ControlType="XRTableCell" Name="cellHeaderQty" Text="Qty" Weight="0.3" TextAlignment="MiddleCenter" />
+                <Item4 Ref="13" ControlType="XRTableCell" Name="cellHeaderMass" Text="Unit Mass (kg)" Weight="0.7" TextAlignment="MiddleRight" />
+                <Item5 Ref="14" ControlType="XRTableCell" Name="cellHeaderTotal" Text="Total Mass (kg)" Weight="0.7" TextAlignment="MiddleRight" />
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item2>
+    
+    <!-- Group Header: System Level (Level 3) -->
+    <Item3 Ref="15" ControlType="GroupHeaderBand" Name="GroupHeaderSystem" Level="3" HeightF="35" RepeatEveryPage="false" DrillDownExpanded="false">
+      <GroupFields>
+        <Item1 Ref="16" FieldName="SystemName" />
+      </GroupFields>
+      <Scripts>
+        <OnBeforePrint>Detail_BeforePrint</OnBeforePrint>
+      </Scripts>
+      <Controls>
+        <Item1 Ref="17" ControlType="XRTable" Name="tblSystem" LocationFloat="0, 5" SizeF="727, 25" BackColor="220, 230, 241" Font="Arial, 10pt, style=Bold" Padding="5,5,5,5">
+          <Rows>
+            <Item1 Ref="18" ControlType="XRTableRow" Name="rowSystem" Weight="1">
+              <Cells>
+                <Item1 Ref="19" ControlType="XRTableCell" Name="cellSystemName" Weight="2" Padding="5,5,5,5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'▼ SYSTEM: ' + [SystemName]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="20" ControlType="XRTableCell" Name="cellSystemOwner" Weight="0.5" />
+                <Item3 Ref="21" ControlType="XRTableCell" Name="cellSystemQty" Weight="0.3" />
+                <Item4 Ref="22" ControlType="XRTableCell" Name="cellSystemMass" Weight="0.7" />
+                <Item5 Ref="23" ControlType="XRTableCell" Name="cellSystemTotal" Weight="0.7" Font="Arial, 10pt, style=Bold" TextAlignment="MiddleRight" TextFormatString="{0:N2}">
+                  <Summary Ref="24" Running="Group">
+                    <ExpressionBindings>
+                      <Item1 EventName="EvaluateBinding" PropertyName="SummaryExpression" Expression="sumSum([NumberOfItems] * [Mass]) * (1 + (?MassMarginPercentage / 100))" />
+                    </ExpressionBindings>
+                  </Summary>
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item3>
+    
+    <!-- Group Header: Subsystem Level (Level 2) -->
+    <Item4 Ref="25" ControlType="GroupHeaderBand" Name="GroupHeaderSubsystem" Level="2" HeightF="30" RepeatEveryPage="false" DrillDownExpanded="false">
+      <GroupFields>
+        <Item1 Ref="26" FieldName="SubsystemName" />
+      </GroupFields>
+      <Scripts>
+        <OnBeforePrint>Detail_BeforePrint</OnBeforePrint>
+      </Scripts>
+      <Controls>
+        <Item1 Ref="27" ControlType="XRTable" Name="tblSubsystem" LocationFloat="20, 2" SizeF="707, 23" BackColor="235, 241, 222" Font="Arial, 9.5pt, style=Bold" Padding="5,5,5,5">
+          <Rows>
+            <Item1 Ref="28" ControlType="XRTableRow" Name="rowSubsystem" Weight="1">
+              <Cells>
+                <Item1 Ref="29" ControlType="XRTableCell" Name="cellSubsystemName" Weight="2" Padding="10,5,5,5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'  ▶ Subsystem: ' + [SubsystemName]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="30" ControlType="XRTableCell" Name="cellSubsystemOwner" Weight="0.5" />
+                <Item3 Ref="31" ControlType="XRTableCell" Name="cellSubsystemQty" Weight="0.3" />
+                <Item4 Ref="32" ControlType="XRTableCell" Name="cellSubsystemMass" Weight="0.7" />
+                <Item5 Ref="33" ControlType="XRTableCell" Name="cellSubsystemTotal" Weight="0.7" Font="Arial, 9.5pt, style=Bold" TextAlignment="MiddleRight" TextFormatString="{0:N2}">
+                  <Summary Ref="34" Running="Group">
+                    <ExpressionBindings>
+                      <Item1 EventName="EvaluateBinding" PropertyName="SummaryExpression" Expression="sumSum([NumberOfItems] * [Mass]) * (1 + (?MassMarginPercentage / 100))" />
+                    </ExpressionBindings>
+                  </Summary>
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item4>
+    
+    <!-- Group Header: Assembly Level (Level 1) -->
+    <Item5 Ref="35" ControlType="GroupHeaderBand" Name="GroupHeaderAssembly" Level="1" HeightF="28" RepeatEveryPage="false" DrillDownExpanded="false">
+      <GroupFields>
+        <Item1 Ref="36" FieldName="AssemblyName" />
+      </GroupFields>
+      <Scripts>
+        <OnBeforePrint>Detail_BeforePrint</OnBeforePrint>
+      </Scripts>
+      <Controls>
+        <Item1 Ref="37" ControlType="XRTable" Name="tblAssembly" LocationFloat="40, 2" SizeF="687, 22" BackColor="252, 228, 214" Font="Arial, 9pt, style=Bold" Padding="5,5,5,5">
+          <Rows>
+            <Item1 Ref="38" ControlType="XRTableRow" Name="rowAssembly" Weight="1">
+              <Cells>
+                <Item1 Ref="39" ControlType="XRTableCell" Name="cellAssemblyName" Weight="2" Padding="15,5,5,5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'    • Assembly: ' + [AssemblyName]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="40" ControlType="XRTableCell" Name="cellAssemblyOwner" Weight="0.5" />
+                <Item3 Ref="41" ControlType="XRTableCell" Name="cellAssemblyQty" Weight="0.3" />
+                <Item4 Ref="42" ControlType="XRTableCell" Name="cellAssemblyMass" Weight="0.7" />
+                <Item5 Ref="43" ControlType="XRTableCell" Name="cellAssemblyTotal" Weight="0.7" Font="Arial, 9pt, style=Bold" TextAlignment="MiddleRight" TextFormatString="{0:N2}">
+                  <Summary Ref="44" Running="Group">
+                    <ExpressionBindings>
+                      <Item1 EventName="EvaluateBinding" PropertyName="SummaryExpression" Expression="sumSum([NumberOfItems] * [Mass]) * (1 + (?MassMarginPercentage / 100))" />
+                    </ExpressionBindings>
+                  </Summary>
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item5>
+    
+    <!-- Detail Band: Component Level -->
+    <Item6 Ref="45" ControlType="DetailBand" Name="Detail" HeightF="22" DrillDownExpanded="false">
+      <Scripts>
+        <OnBeforePrint>Detail_BeforePrint</OnBeforePrint>
+      </Scripts>
+      <Controls>
+        <Item1 Ref="46" ControlType="XRTable" Name="tblComponent" LocationFloat="60, 0" SizeF="667, 20" Font="Arial, 8.5pt" Padding="5,5,5,5" Borders="Bottom" BorderColor="LightGray">
+          <Rows>
+            <Item1 Ref="47" ControlType="XRTableRow" Name="rowComponent" Weight="1">
+              <Cells>
+                <!-- Component Name -->
+                <Item1 Ref="48" ControlType="XRTableCell" Name="cellComponentName" Weight="2" Padding="20,5,5,5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'      ○ ' + [ComponentName]" />
+                  </ExpressionBindings>
+                </Item1>
+                
+                <!-- Owner -->
+                <Item2 Ref="49" ControlType="XRTableCell" Name="cellComponentOwner" Weight="0.5" TextAlignment="MiddleCenter" Font="Arial, 8pt">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShortName]" />
+                  </ExpressionBindings>
+                </Item2>
+                
+                <!-- Quantity -->
+                <Item3 Ref="50" ControlType="XRTableCell" Name="cellComponentQty" Weight="0.3" TextAlignment="MiddleCenter">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="Iif([NumberOfItems] == 1, '', [NumberOfItems])" />
+                  </ExpressionBindings>
+                </Item3>
+                
+                <!-- Unit Mass -->
+                <Item4 Ref="51" ControlType="XRTableCell" Name="cellComponentMass" Weight="0.7" TextAlignment="MiddleRight" TextFormatString="{0:N3}">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[Mass]" />
+                  </ExpressionBindings>
+                </Item4>
+                
+                <!-- Total Mass -->
+                <Item5 Ref="52" ControlType="XRTableCell" Name="cellComponentTotal" Weight="0.7" TextAlignment="MiddleRight" TextFormatString="{0:N3}">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[NumberOfItems] * [Mass]" />
+                  </ExpressionBindings>
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item6>
+    
+    <!-- Group Footer: Assembly Total -->
+    <Item7 Ref="53" ControlType="GroupFooterBand" Name="GroupFooterAssembly" Level="1" HeightF="2" />
+    
+    <!-- Group Footer: Subsystem Total -->
+    <Item8 Ref="54" ControlType="GroupFooterBand" Name="GroupFooterSubsystem" Level="2" HeightF="2" />
+    
+    <!-- Group Footer: System Total -->
+    <Item9 Ref="55" ControlType="GroupFooterBand" Name="GroupFooterSystem" Level="3" HeightF="5" />
+    
+    <!-- Report Footer: Grand Total -->
+    <Item10 Ref="56" ControlType="ReportFooterBand" Name="ReportFooter" HeightF="50">
+      <Controls>
+        <Item1 Ref="57" ControlType="XRTable" Name="tblGrandTotal" LocationFloat="0, 10" SizeF="727, 30" BackColor="47, 84, 150" ForeColor="White" Font="Arial, 11pt, style=Bold" Padding="5,5,5,5" Borders="All" BorderWidth="2">
+          <Rows>
+            <Item1 Ref="58" ControlType="XRTableRow" Name="rowGrandTotal" Weight="1">
+              <Cells>
+                <Item1 Ref="59" ControlType="XRTableCell" Name="cellGrandTotalLabel" Text="GRAND TOTAL (with margin)" Weight="2.8" Padding="10,5,5,5" />
+                <Item2 Ref="60" ControlType="XRTableCell" Name="cellGrandTotalMass" Weight="0.7" TextAlignment="MiddleRight" TextFormatString="{0:N2} kg">
+                  <Summary Ref="61" Running="Report">
+                    <ExpressionBindings>
+                      <Item1 EventName="EvaluateBinding" PropertyName="SummaryExpression" Expression="sumSum([NumberOfItems] * [Mass]) * (1 + (?MassMarginPercentage / 100))" />
+                    </ExpressionBindings>
+                  </Summary>
+                </Item2>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item10>
+    
+    <!-- Page Footer -->
+    <Item11 Ref="62" ControlType="PageFooterBand" Name="PageFooter" HeightF="30">
+      <Controls>
+        <!-- Page Number -->
+        <Item1 Ref="63" ControlType="XRPageInfo" Name="pageInfo" LocationFloat="0, 5" SizeF="300, 20" Font="Arial, 8pt" TextAlignment="TopLeft" PageInfo="NumberOfTotal" Format="Page {0} of {1}" />
+        
+        <!-- Print Date -->
+        <Item2 Ref="64" ControlType="XRPageInfo" Name="printDate" LocationFloat="527, 5" SizeF="200, 20" Font="Arial, 8pt" TextAlignment="TopRight" PageInfo="DateTime" Format="{0:dd/MM/yyyy HH:mm}" />
+      </Controls>
+    </Item11>
+  </Bands>
+  
+  <!-- Report Parameters -->
+  <Parameters>
+    <Item1 Ref="65" Name="ReportTitle" Type="String" ValueInfo="Hierarchical Mass Budget Report" Description="Report Title" />
+    <Item2 Ref="66" Name="ModelName" Type="String" ValueInfo="test-Isaac" Visible="false" />
+    <Item3 Ref="67" Name="OptionName" Type="String" ValueInfo="" Visible="false" />
+    <Item4 Ref="68" Name="ReportDate" Type="DateTime" ValueInfo="2025-10-24" />
+    <Item5 Ref="69" Name="MassMarginPercentage" Type="Double" ValueInfo="20" Description="Additional mass margin percentage (e.g., 20 for 20%)" />
+    <Item6 Ref="70" Name="DrilldownExpanded" Type="Boolean" ValueInfo="False" Description="Drilldown Expanded" />
+    <Item7 Ref="71" Name="ResetDrilldown" Type="Boolean" ValueInfo="True" Visible="false" Description="Reset Drilldown" />
+  </Parameters>
+  
+  <!-- Scripts -->
+  <Scripts>
+    <OnParametersRequestSubmit>HierarchicalMassBudgetReport_ParametersRequestSubmit</OnParametersRequestSubmit>
+    <OnAfterPrint>HierarchicalMassBudgetReport_AfterPrint</OnAfterPrint>
+  </Scripts>
+  
+  <!-- Styles -->
+  <StyleSheet>
+    <Item1 Ref="72" Name="HeaderStyle" Font="Arial, 9pt, style=Bold" BackColor="192, 192, 192" Padding="5,5,5,5" />
+    <Item2 Ref="73" Name="DataStyle" Font="Arial, 8.5pt" Padding="5,5,5,5" />
+    <Item3 Ref="74" Name="TotalStyle" Font="Arial, 9pt, style=Bold" BackColor="230, 230, 230" Padding="5,5,5,5" />
+  </StyleSheet>
+</XtraReportsLayoutSerializer>

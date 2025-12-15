@@ -1,0 +1,327 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="23.2.5.0" Ref="1" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v23.2, Version=23.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Name="Report1" DisplayName="Mass Budget per Equipment" SnapGridSize="6" SnapGridStepCount="5" SnappingMode="SnapToGrid" ReportUnit="Pixels" Margins="50, 50, 50, 48" PageWidth="816" PageHeight="1056" Version="23.2" DataMember="MainData" DataSource="#Ref-0" Dpi="96" ForeColor="Black" BackColor="236,224,72,72">
+  <Parameters>
+    <!-- Keep ONLY numeric parameters used in calculations -->
+    <Item1 Ref="3" Description="Mass Margin Applied to each component" ValueInfo="20" Name="ComponentMassMargin" Type="#Ref-2" />
+    <Item2 Ref="4" Description="General Mass Margin that applies to the top level element" ValueInfo="5" Name="GeneralMassMargin" Type="#Ref-2" />
+  </Parameters>
+
+  <CalculatedFields>
+    <Item1 Ref="9" Name="TotalMass" DisplayName="Total Mass" Expression="[Mass] *(1+(?ComponentMassMargin/100))&#xD;&#xA;" DataMember="MainData" />
+  </CalculatedFields>
+
+  <Bands>
+    <!-- Full PageHeader restored with logo, labels, and table header; labels bind to data fields -->
+    <Item7 Ref="87" ControlType="PageHeaderBand" Name="PageHeader1" HeightF="172.08" Dpi="96">
+      <Controls>
+        <Item2 Ref="91" ControlType="XRPanel" Name="panel1" SizeF="714,114" LocationFloat="0,0" Dpi="96" StyleName="RHEA_PageHeader" BackColor="Transparent">
+          <Controls>
+            <!-- Logo picture box restored -->
+            <Item1 Ref="92" ControlType="XRPictureBox" Name="pictureBox1" ImageSource="" Sizing="Squeeze" SizeF="192,108" LocationFloat="480,0" Dpi="96" />
+            <!-- Static labels -->
+            <Item2 Ref="93" ControlType="XRLabel" Name="label7" Multiline="true" Text="Option:" SizeF="60,18" LocationFloat="6,42" Dpi="96" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <StylePriority Ref="94" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item2>
+            <Item3 Ref="95" ControlType="XRLabel" Name="label2" Multiline="true" Text="Iteration:" SizeF="60,18" LocationFloat="6,24" Dpi="96" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <StylePriority Ref="96" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item3>
+            <Item4 Ref="97" ControlType="XRLabel" Name="label1" Multiline="true" Text="Model:" SizeF="60,18" LocationFloat="6,6" Dpi="96" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <StylePriority Ref="98" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item4>
+            <!-- Dynamic value labels bound to data fields (no dyn_* parameters) -->
+            <Item5 Ref="99" ControlType="XRLabel" Name="label6" Multiline="true" SizeF="276,18" LocationFloat="66,6" Dpi="96" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <ExpressionBindings>
+                <Item1 Ref="100" EventName="BeforePrint" PropertyName="Text" Expression="max([dyn_ModelName])" />
+              </ExpressionBindings>
+              <StylePriority Ref="101" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item5>
+            <Item6 Ref="102" ControlType="XRLabel" Name="label5" Multiline="true" SizeF="276,18" LocationFloat="66,42" Dpi="96" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <ExpressionBindings>
+                <Item1 Ref="103" EventName="BeforePrint" PropertyName="Text" Expression="max([dyn_OptionName])" />
+              </ExpressionBindings>
+              <StylePriority Ref="104" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item6>
+            <Item7 Ref="105" ControlType="XRLabel" Name="label4" Multiline="true" SizeF="276,18" LocationFloat="66,24" Dpi="96" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <ExpressionBindings>
+                <Item1 Ref="106" EventName="BeforePrint" PropertyName="Text" Expression="max([dyn_IterationName])" />
+              </ExpressionBindings>
+              <StylePriority Ref="107" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item7>
+          </Controls>
+          <StylePriority Ref="108" UseBackColor="false" UseTextAlignment="false" />
+        </Item2>
+
+        <!-- Report title -->
+        <Item1 Ref="88" ControlType="XRLabel" Name="label3" Multiline="true" Text="label3" TextAlignment="MiddleCenter" SizeF="702,18" LocationFloat="0,120" Dpi="96" Font="Microsoft Sans Serif, 9.75pt, style=Bold" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent" Borders="Top">
+          <ExpressionBindings>
+            <Item1 Ref="89" EventName="BeforePrint" PropertyName="Text" Expression="[ReportItems.Report].[DisplayName]" />
+          </ExpressionBindings>
+          <StylePriority Ref="90" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" UseBorders="false" UseTextAlignment="false" />
+        </Item1>
+
+        <!-- Table header styling restored -->
+        <Item3 Ref="109" ControlType="XRTable" Name="table5" SizeF="716,22.08" LocationFloat="0,144" Dpi="96" StyleName="RHEA_TableHeader">
+          <Rows>
+            <Item1 Ref="110" ControlType="XRTableRow" Name="tableRow5" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="111" ControlType="XRTableCell" Name="tableCell7" Weight="3.4039162882581335" Text="Component" Dpi="96" BackColor="255,70,89,138">
+                  <StylePriority Ref="112" UseBackColor="false" />
+                </Item1>
+                <Item2 Ref="113" ControlType="XRTableCell" Name="tableCell11" Weight="0.85097907206453338" Text="(#)" TextAlignment="MiddleRight" Dpi="96" BackColor="255,70,89,138">
+                  <StylePriority Ref="114" UseBackColor="false" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="115" ControlType="XRTableCell" Name="tableCell14" Weight="1.3091985724069748" Text="Mass excl. margin" TextAlignment="MiddleRight" Dpi="96" BackColor="255,70,89,138">
+                  <StylePriority Ref="116" UseBackColor="false" UseTextAlignment="false" />
+                </Item3>
+                <Item4 Ref="117" ControlType="XRTableCell" Name="tableCell12" Weight="1.1128187865459285" Text="Mass Margin [%]" TextAlignment="MiddleRight" Dpi="96" BackColor="255,70,89,138">
+                  <StylePriority Ref="118" UseBackColor="false" UseTextAlignment="false" />
+                </Item4>
+                <Item5 Ref="119" ControlType="XRTableCell" Name="tableCell8" Weight="1.1346387627527112" Text="Total Mass [kg]" TextAlignment="MiddleRight" Dpi="96" BackColor="255,70,89,138">
+                  <StylePriority Ref="120" UseBackColor="false" UseTextAlignment="false" />
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item3>
+      </Controls>
+    </Item7>
+
+    <!-- Detail band -->
+    <Item2 Ref="11" ControlType="DetailBand" Name="Detail1" HeightF="22.08" Dpi="96">
+      <HierarchyPrintOptions Ref="12" Indent="19.2" />
+      <SortFields>
+        <Item1 Ref="13" FieldName="Component" />
+      </SortFields>
+      <Controls>
+        <Item1 Ref="14" ControlType="XRTable" Name="table1" SizeF="716,22.08" LocationFloat="0,0" Dpi="96" StyleName="RHEA_Detail">
+          <Rows>
+            <Item1 Ref="15" ControlType="XRTableRow" Name="tableRow1" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="16" ControlType="XRTableCell" Name="tableCell1" Weight="8.8223749240960121" Text="tableCell1" Dpi="96" Padding="17,2,0,0,96">
+                  <ExpressionBindings>
+                    <Item1 Ref="17" EventName="BeforePrint" PropertyName="Text" Expression="[Component]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="18" UsePadding="false" />
+                </Item1>
+                <Item2 Ref="19" ControlType="XRTableCell" Name="tableCell15" Weight="2.205593731024007" Text="tableCell15" TextAlignment="MiddleRight" Dpi="96">
+                  <ExpressionBindings>
+                    <Item1 Ref="20" EventName="BeforePrint" PropertyName="Text" Expression="Iif([NumberOfItems] &lt;= 1, '' , '(' + [NumberOfItems] + ')')" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="21" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="22" ControlType="XRTableCell" Name="tableCell16" Weight="3.3932211246523156" Text="tableCell16" TextAlignment="MiddleRight" Dpi="96">
+                  <ExpressionBindings>
+                    <Item1 Ref="23" EventName="BeforePrint" PropertyName="Text" Expression="[Mass]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="24" UseTextAlignment="false" />
+                </Item3>
+                <Item4 Ref="25" ControlType="XRTableCell" Name="tableCell13" Weight="2.8842379559544673" Text="tableCell13" TextAlignment="MiddleRight" Dpi="96">
+                  <ExpressionBindings>
+                    <Item1 Ref="26" EventName="BeforePrint" PropertyName="Text" Expression="?ComponentMassMargin" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="27" UseTextAlignment="false" />
+                </Item4>
+                <Item5 Ref="28" ControlType="XRTableCell" Name="tableCell4" Weight="2.9407916413653465" TextFormatString="{0:f2}" Text="tableCell4" TextAlignment="MiddleRight" Dpi="96">
+                  <ExpressionBindings>
+                    <Item1 Ref="29" EventName="BeforePrint" PropertyName="Text" Expression="[TotalMass]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="30" UseTextAlignment="false" />
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item2>
+
+    <!-- Group headers with styling restored -->
+    <Item4 Ref="32" ControlType="GroupHeaderBand" Name="GroupHeader2" HeightF="22.4" Dpi="96">
+      <GroupFields>
+        <Item1 Ref="33" FieldName="Assembly" />
+      </GroupFields>
+      <SortingSummary Ref="34" Enabled="true" FieldName="TotalMass" SortOrder="Descending" />
+      <Controls>
+        <Item1 Ref="35" ControlType="XRTable" Name="table3" SizeF="716,22.08" LocationFloat="0,0" Dpi="96" StyleName="RHEA_Header4">
+          <Rows>
+            <Item1 Ref="36" ControlType="XRTableRow" Name="tableRow3" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="37" ControlType="XRTableCell" Name="tableCell5" Weight="16.336282158120138" Text="tableCell5" Dpi="96" Padding="12,0,0,0,96">
+                  <ExpressionBindings>
+                    <Item1 Ref="38" EventName="BeforePrint" PropertyName="Text" Expression="[Assembly]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="39" UsePadding="false" />
+                </Item1>
+                <Item2 Ref="40" ControlType="XRTableCell" Name="tableCell6" Weight="5.0265483563446587" Text="tableCell6" TextAlignment="MiddleRight" Dpi="96">
+                  <Summary Ref="41" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="42" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[Mass])" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="43" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="44" ControlType="XRTableCell" Name="tableCell19" Weight="8.628908011724997" Text="tableCell19" TextAlignment="MiddleRight" Dpi="96">
+                  <Summary Ref="45" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="46" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[TotalMass])&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="47" UseTextAlignment="false" />
+                </Item3>
+              </Cells>
+            </Item1>
+          </Rows>
+          <StylePriority Ref="48" UseBackColor="false" />
+        </Item1>
+      </Controls>
+      <ExpressionBindings>
+        <Item1 Ref="49" EventName="BeforePrint" PropertyName="Visible" Expression="Iif(IsNullOrEmpty([Assembly]), false, true)&#xD;&#xA;" />
+      </ExpressionBindings>
+    </Item4>
+
+    <Item5 Ref="50" ControlType="GroupHeaderBand" Name="GroupHeader1" Level="1" HeightF="22.08" Dpi="96">
+      <GroupFields>
+        <Item1 Ref="51" FieldName="Subsystem" />
+      </GroupFields>
+      <SortingSummary Ref="52" Enabled="true" FieldName="TotalMass" SortOrder="Descending" />
+      <Controls>
+        <Item1 Ref="53" ControlType="XRTable" Name="table2" SizeF="716,22.08" LocationFloat="0,0" Dpi="96" StyleName="RHEA_Header2">
+          <Rows>
+            <Item1 Ref="54" ControlType="XRTableRow" Name="tableRow2" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="55" ControlType="XRTableCell" Name="tableCell2" Weight="19.175045942973803" Text="tableCell2" Dpi="96" Padding="7,0,0,0,96">
+                  <ExpressionBindings>
+                    <Item1 Ref="56" EventName="BeforePrint" PropertyName="Text" Expression="[Subsystem]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="57" UsePadding="false" />
+                </Item1>
+                <Item2 Ref="58" ControlType="XRTableCell" Name="tableCell18" Weight="5.9000141362996326" Text="tableCell18" TextAlignment="MiddleRight" Dpi="96">
+                  <Summary Ref="59" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="60" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[Mass])&#xD;&#xA;" />
+                    <Item2 Ref="61" EventName="BeforePrint" PropertyName="Tag" Expression="'path='+[MassModelPath_System]&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="62" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="63" ControlType="XRTableCell" Name="tableCell9" Weight="10.128357600647702" TextFormatString="{0:f2}" Text="tableCell9" TextAlignment="MiddleRight" Dpi="96">
+                  <Summary Ref="64" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="65" EventName="BeforePrint" PropertyName="Tag" Expression="'path='+[MassModelPath_Subsystem]" />
+                    <Item2 Ref="66" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[TotalMass])&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="67" UseTextAlignment="false" />
+                </Item3>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item5>
+
+    <Item6 Ref="68" ControlType="GroupHeaderBand" Name="GroupHeader3" Level="2" HeightF="22.08" Dpi="96">
+      <GroupFields>
+        <Item1 Ref="69" FieldName="System" />
+      </GroupFields>
+      <SortingSummary Ref="70" Enabled="true" FieldName="TotalMass" />
+      <Controls>
+        <Item1 Ref="71" ControlType="XRTable" Name="table4" SizeF="716,22.08" LocationFloat="0,0" Dpi="96" StyleName="RHEA_Header1">
+          <Rows>
+            <Item1 Ref="72" ControlType="XRTableRow" Name="tableRow4" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="73" ControlType="XRTableCell" Name="tableCell3" Weight="11.126813068412309" CanGrow="false" Text="tableCell3" Dpi="96">
+                  <ExpressionBindings>
+                    <Item1 Ref="74" EventName="BeforePrint" PropertyName="Text" Expression="[System]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="75" ControlType="XRTableCell" Name="tableCell17" Weight="3.4236347902807109" Text="tableCell17" TextAlignment="MiddleRight" Dpi="96">
+                  <Summary Ref="76" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="77" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[Mass])&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="78" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="79" ControlType="XRTableCell" Name="tableCell20" Weight="2.9100895717386037" Text="tableCell20" TextAlignment="MiddleRight" Dpi="96">
+                  <ExpressionBindings>
+                    <Item1 Ref="80" EventName="BeforePrint" PropertyName="Text" Expression="?GeneralMassMargin" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="81" UseTextAlignment="false" />
+                </Item3>
+                <Item4 Ref="82" ControlType="XRTableCell" Name="tableCell10" Weight="2.9671501515766163" TextFormatString="{0:f2}" Text="tableCell10" TextAlignment="MiddleRight" Dpi="96">
+                  <Summary Ref="83" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="84" EventName="BeforePrint" PropertyName="Tag" Expression="'path='+[MassModelPath_System]" />
+                    <Item2 Ref="85" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[TotalMass]) * (1+(?GeneralMassMargin/100))" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="86" UseTextAlignment="false" />
+                </Item4>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item6>
+
+    <!-- Bottom margin and footer restored -->
+    <Item1 Ref="10" ControlType="TopMarginBand" Name="TopMargin1" HeightF="50" Dpi="96" />
+    <Item3 Ref="31" ControlType="BottomMarginBand" Name="BottomMargin1" HeightF="48" Dpi="96" />
+
+    <Item8 Ref="121" ControlType="PageFooterBand" Name="PageFooter1" HeightF="36" Dpi="96">
+      <Controls>
+        <Item1 Ref="122" ControlType="XRPanel" Name="panel2" SizeF="714,30" LocationFloat="0,6" Dpi="96" StyleName="RHEA_PageHeader" BackColor="255,70,89,138">
+          <Controls>
+            <Item1 Ref="123" ControlType="XRPageInfo" Name="pageInfo2" PageInfo="DateTime" TextFormatString="{0:dddd d MMMM yyyy H:mm:ss}" TextAlignment="MiddleRight" SizeF="324,18" LocationFloat="384,6" Dpi="96" Borders="None">
+              <StylePriority Ref="124" UseBorders="false" UseTextAlignment="false" />
+            </Item1>
+            <Item2 Ref="125" ControlType="XRPageInfo" Name="pageInfo1" TextAlignment="MiddleCenter" SizeF="42,18" LocationFloat="342,6" Dpi="96" Borders="None">
+              <StylePriority Ref="126" UseBorders="false" UseTextAlignment="false" />
+            </Item2>
+          </Controls>
+          <StylePriority Ref="127" UseBackColor="false" />
+        </Item1>
+      </Controls>
+    </Item8>
+
+    <!-- Report footer with chart restored -->
+    <Item9 Ref="128" ControlType="ReportFooterBand" Name="ReportFooter1" HeightF="780" Dpi="96">
+      <Controls>
+        <Item1 Ref="129" ControlType="XRChart" Name="chart1" SizeF="702,378" LocationFloat="12,24" Dpi="96" BorderColor="Black" Borders="None">
+          <Chart Ref="130" AutoLayout="true">
+            <DataContainer Ref="131" SeriesDataMember="MainData.System" ValidateDataMembers="true">
+              <SeriesTemplate Ref="132" SeriesDataMember="MainData.System" ArgumentDataMember="MainData.Assembly" ValueDataMembersSerializable="MainData.TotalMass">
+                <View Ref="133" TypeNameSerializable="Pie3DSeriesView" />
+                <QualitativeSummaryOptions Ref="134" SummaryFunction="SUM([MainData.TotalMass])" />
+                <Label Ref="135" TypeNameSerializable="Pie3DSeriesLabel" TextPattern="{A}" />
+              </SeriesTemplate>
+            </DataContainer>
+            <Diagram Ref="136" RotationMatrixSerializable="0.999624287445061;-0.00112689058023587;-0.0273863847116493;0;-0.0174640348868546;0.74390174945262;-0.668060771671861;0;0.0211256108888005;0.668288049630511;0.743602576169303;0;0;0;0;1" TypeNameSerializable="SimpleDiagram3D" />
+            <Legend Ref="137" LegendID="-1" Visibility="False" />
+            <OptionsPrint Ref="138" ImageFormat="Metafile" />
+          </Chart>
+        </Item1>
+      </Controls>
+    </Item9>
+  </Bands>
+
+  <!-- Styles restored -->
+  <StyleSheet>
+    <Item1 Ref="139" Name="RHEA_PageHeader" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" ForeColor="White" BackColor="Black" BorderColor="255,18,53,82" Sides="None" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item2 Ref="140" Name="RHEA_TableHeader" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" ForeColor="White" BackColor="255,1,98,142" BorderColor="Black" Sides="None" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item3 Ref="141" Name="RHEA_Header1" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" BackColor="255,170,170,170" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item4 Ref="142" Name="RHEA_Header2" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" BackColor="255,204,204,204" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item5 Ref="143" Name="RHEA_Header3" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" BackColor="255,221,221,221" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item6 Ref="144" Name="RHEA_Header4" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" BackColor="255,238,238,238" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item7 Ref="145" Name="RHEA_Header5" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" BackColor="WhiteSmoke" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item8 Ref="146" Name="RHEA_Detail" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Microsoft Sans Serif, 9.75pt" BackColor="White" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+  </StyleSheet>
+
+  <!-- Parameter panel layout: only numeric parameters -->
+  <ParameterPanelLayoutItems>
+    <Item1 Ref="147" LayoutItemType="Parameter" Parameter="#Ref-3" />
+    <Item2 Ref="148" LayoutItemType="Parameter" Parameter="#Ref-4" />
+  </ParameterPanelLayoutItems>
+
+  <ComponentStorage>
+    <Item1 Ref="0" ObjectType="DevExpress.DataAccess.ObjectBinding.ObjectDataSource,DevExpress.DataAccess.v23.2" Name="ReportDataSource" Base64="PE9iamVjdERhdGFTb3VyY2UgTmFtZT0iUmVwb3J0RGF0YVNvdXJjZSI+PERhdGFTb3VyY2UgVHlwZT0iU3lzdGVtLkRhdGFTZXQsIFN5c3RlbS5EYXRhLCBWZXJzaW9uPTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OSIgc3VwcG9ydHRTY3JpcHRCaW5kaW5nPSJ0cnVlIiAvPjwvT2JqZWN0RGF0YVNvdXJjZT4=" />
+  </ComponentStorage>
+
+  <ObjectStorage>
+    <Item1 ObjectType="DevExpress.XtraReports.Serialization.ObjectStorageInfo, DevExpress.XtraReports.v23.2" Ref="2" Content="System.Double" Type="System.Type" />
+  </ObjectStorage>
+</XtraReportsLayoutSerializer>

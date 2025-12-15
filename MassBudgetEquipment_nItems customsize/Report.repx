@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="23.2.5.0" Ref="1" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v23.2, Version=23.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Name="Report1" DisplayName="Mass Budget per Equipment" SnapGridSize="6" SnapGridStepCount="5" SnappingMode="SnapToGrid" ReportUnit="Pixels" Margins="0, 0, 0, 0" PaperKind="Custom" PageWidth="716" PageHeight="898" Version="23.2" DataMember="MainData" DataSource="#Ref-0" Dpi="96" ForeColor="Black">
+  <Parameters>
+    <Item1 Ref="3" Description="Mass Margin Applied to each component" ValueInfo="5" Name="ComponentMassMargin" Type="#Ref-2" />
+    <Item2 Ref="4" Description="General Mass Margin that applies to the top level element" ValueInfo="20" Name="GeneralMassMargin" Type="#Ref-2" />
+  </Parameters>
+  <CalculatedFields>
+    <Item1 Ref="5" Name="TotalMass" DisplayName="Total Mass" Expression="[Mass] *(1+(?ComponentMassMargin/100))&#xD;&#xA;" DataMember="MainData" />
+  </CalculatedFields>
+  <Bands>
+    <Item1 Ref="6" ControlType="TopMarginBand" Name="TopMargin1" HeightF="0" Dpi="96" />
+    <Item2 Ref="7" ControlType="DetailBand" Name="Detail1" HeightF="30" Dpi="96">
+      <HierarchyPrintOptions Ref="8" Indent="19.2" />
+      <SortFields>
+        <Item1 Ref="9" FieldName="Component" />
+      </SortFields>
+      <Controls>
+        <Item1 Ref="10" ControlType="XRTable" Name="table1" SizeF="714,30" LocationFloat="0,0" Dpi="96">
+          <Rows>
+            <Item1 Ref="11" ControlType="XRTableRow" Name="tableRow1" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="12" ControlType="XRTableCell" Name="tableCell1" Weight="6.1807862709919421" Text="tableCell1" Dpi="96" EvenStyleName="Microsat_Header5" OddStyleName="Microsat_Header5_Alt" StyleName="Microsat_Header5_Alt" Padding="17,2,0,0,96">
+                  <ExpressionBindings>
+                    <Item1 Ref="13" EventName="BeforePrint" PropertyName="Text" Expression="[ElementDefinitionName]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="14" UseBackColor="false" UsePadding="false" />
+                </Item1>
+                <Item2 Ref="15" ControlType="XRTableCell" Name="tableCell15" Weight="3.1696339851240727" Text="tableCell15" TextAlignment="MiddleRight" Dpi="96" EvenStyleName="Microsat_Header5" OddStyleName="Microsat_Header5_Alt" StyleName="Microsat_Header5_Alt">
+                  <ExpressionBindings>
+                    <Item1 Ref="16" EventName="BeforePrint" PropertyName="Text" Expression="Iif([NumberOfItems] &lt;= 1, '' , '(' + [NumberOfItems] + ')')" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="17" UseBackColor="false" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="18" ControlType="XRTableCell" Name="tableCell16" Weight="3.1696339851240727" TextFormatString="{0:f2}" Text="tableCell16" TextAlignment="MiddleRight" Dpi="96" EvenStyleName="Microsat_Header5" OddStyleName="Microsat_Header5_Alt" StyleName="Microsat_Header5_Alt">
+                  <ExpressionBindings>
+                    <Item1 Ref="19" EventName="BeforePrint" PropertyName="Text" Expression="[Mass]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="20" UseBackColor="false" UseTextAlignment="false" />
+                </Item3>
+                <Item4 Ref="21" ControlType="XRTableCell" Name="tableCell13" Weight="3.1696339851240718" TextFormatString="{0:f1}" Text="tableCell13" TextAlignment="MiddleRight" Dpi="96" EvenStyleName="Microsat_Header5" OddStyleName="Microsat_Header5_Alt" StyleName="Microsat_Header5_Alt">
+                  <ExpressionBindings>
+                    <Item1 Ref="22" EventName="BeforePrint" PropertyName="Text" Expression="?ComponentMassMargin" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="23" UseBackColor="false" UseTextAlignment="false" />
+                </Item4>
+                <Item5 Ref="24" ControlType="XRTableCell" Name="tableCell4" Weight="3.1696339851240727" TextFormatString="{0:f2}" Text="tableCell4" TextAlignment="MiddleRight" Dpi="96" EvenStyleName="Microsat_Header5" OddStyleName="Microsat_Header5_Alt" StyleName="Microsat_Header5_Alt">
+                  <ExpressionBindings>
+                    <Item1 Ref="25" EventName="BeforePrint" PropertyName="Text" Expression="[TotalMass]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="26" UseBackColor="false" UseTextAlignment="false" />
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item2>
+    <Item3 Ref="27" ControlType="BottomMarginBand" Name="BottomMargin1" HeightF="0" Dpi="96" />
+    <Item4 Ref="28" ControlType="GroupHeaderBand" Name="GroupHeader2" HeightF="30" Dpi="96" StyleName="Microsat_Header3" BackColor="Transparent">
+      <GroupFields>
+        <Item1 Ref="29" FieldName="Assembly" />
+      </GroupFields>
+      <SortingSummary Ref="30" Enabled="true" FieldName="TotalMass" SortOrder="Descending" />
+      <Controls>
+        <Item1 Ref="31" ControlType="XRTable" Name="table3" SizeF="716,30" LocationFloat="0,0" Dpi="96">
+          <Rows>
+            <Item1 Ref="32" ControlType="XRTableRow" Name="tableRow3" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="33" ControlType="XRTableCell" Name="tableCell5" Weight="14.828317651216739" Text="tableCell5" Dpi="96" StyleName="Microsat_Header3" Padding="12,0,0,0,96">
+                  <ExpressionBindings>
+                    <Item1 Ref="34" EventName="BeforePrint" PropertyName="Text" Expression="[Assembly]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="35" UseBackColor="false" UsePadding="false" />
+                </Item1>
+                <Item2 Ref="36" ControlType="XRTableCell" Name="tableCell6" Weight="5.0265483563446569" TextFormatString="{0:f2}" Text="tableCell6" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header3" Font="Consolas, 13pt, style=Bold">
+                  <Summary Ref="37" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="38" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[Mass])" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="39" UseFont="false" UseBackColor="false" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="40" ControlType="XRTableCell" Name="tableCell19" Weight="10.136872518628392" TextFormatString="{0:f2}" Text="tableCell19" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header3" Font="Consolas, 13pt, style=Bold">
+                  <Summary Ref="41" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="42" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[TotalMass])&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="43" UseFont="false" UseBackColor="false" UseTextAlignment="false" />
+                </Item3>
+              </Cells>
+            </Item1>
+          </Rows>
+          <StylePriority Ref="44" UseBackColor="false" />
+        </Item1>
+      </Controls>
+      <ExpressionBindings>
+        <Item1 Ref="45" EventName="BeforePrint" PropertyName="Visible" Expression="Iif(IsNullOrEmpty([Assembly]), false, true)&#xD;&#xA;" />
+      </ExpressionBindings>
+      <StylePriority Ref="46" UseBackColor="false" />
+    </Item4>
+    <Item5 Ref="47" ControlType="GroupHeaderBand" Name="GroupHeader1" Level="1" HeightF="30" Dpi="96">
+      <GroupFields>
+        <Item1 Ref="48" FieldName="Subsystem" />
+      </GroupFields>
+      <SortingSummary Ref="49" Enabled="true" FieldName="TotalMass" SortOrder="Descending" />
+      <Controls>
+        <Item1 Ref="50" ControlType="XRTable" Name="table2" SizeF="716,30" LocationFloat="0,0" Dpi="96">
+          <Rows>
+            <Item1 Ref="51" ControlType="XRTableRow" Name="tableRow2" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="52" ControlType="XRTableCell" Name="tableCell2" Weight="17.40504170208391" Text="tableCell2" Dpi="96" StyleName="Microsat_Header2" Padding="7,0,0,0,96">
+                  <ExpressionBindings>
+                    <Item1 Ref="53" EventName="BeforePrint" PropertyName="Text" Expression="[Subsystem]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="54" UsePadding="false" />
+                </Item1>
+                <Item2 Ref="55" ControlType="XRTableCell" Name="tableCell18" Weight="5.9000141362996308" TextFormatString="{0:f2}" Text="tableCell18" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header2" Font="Consolas, 13pt, style=Bold">
+                  <Summary Ref="56" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="57" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[Mass])&#xD;&#xA;" />
+                    <Item2 Ref="58" EventName="BeforePrint" PropertyName="Tag" Expression="'path='+[MassModelPath_System]&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="59" UseFont="false" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="60" ControlType="XRTableCell" Name="tableCell9" Weight="11.898361841537588" TextFormatString="{0:f2}" Text="tableCell9" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header2" Font="Consolas, 13pt, style=Bold">
+                  <Summary Ref="61" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="62" EventName="BeforePrint" PropertyName="Tag" Expression="'path='+[MassModelPath_Subsystem]" />
+                    <Item2 Ref="63" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[TotalMass])&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="64" UseFont="false" UseTextAlignment="false" />
+                </Item3>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item5>
+    <Item6 Ref="65" ControlType="GroupHeaderBand" Name="GroupHeader3" Level="2" HeightF="30" Dpi="96">
+      <GroupFields>
+        <Item1 Ref="66" FieldName="System" />
+      </GroupFields>
+      <SortingSummary Ref="67" Enabled="true" FieldName="TotalMass" />
+      <Controls>
+        <Item1 Ref="68" ControlType="XRTable" Name="table4" SizeF="716,30" LocationFloat="0,0" Dpi="96">
+          <Rows>
+            <Item1 Ref="69" ControlType="XRTableRow" Name="tableRow4" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="70" ControlType="XRTableCell" Name="tableCell3" Weight="10.099722631328095" CanGrow="false" Text="tableCell3" Dpi="96" StyleName="Microsat_Header1">
+                  <ExpressionBindings>
+                    <Item1 Ref="71" EventName="BeforePrint" PropertyName="Text" Expression="[System]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="72" ControlType="XRTableCell" Name="tableCell17" Weight="3.4236347902807109" TextFormatString="{0:f2}" Text="tableCell17" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header1" Font="Consolas, 13pt, style=Bold">
+                  <Summary Ref="73" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="74" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[Mass])&#xD;&#xA;" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="75" UseFont="false" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="76" ControlType="XRTableCell" Name="tableCell20" Weight="3.4236347902807109" TextFormatString="{0:f1}" Text="tableCell20" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header1">
+                  <ExpressionBindings>
+                    <Item1 Ref="77" EventName="BeforePrint" PropertyName="Text" Expression="?GeneralMassMargin" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="78" UseTextAlignment="false" />
+                </Item3>
+                <Item4 Ref="79" ControlType="XRTableCell" Name="tableCell10" Weight="3.4806953701187222" TextFormatString="{0:f2}" Text="tableCell10" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_Header1" Font="Consolas, 13pt, style=Bold">
+                  <Summary Ref="80" Running="Group" />
+                  <ExpressionBindings>
+                    <Item1 Ref="81" EventName="BeforePrint" PropertyName="Tag" Expression="'path='+[MassModelPath_System]" />
+                    <Item2 Ref="82" EventName="BeforePrint" PropertyName="Text" Expression="sumSum([NumberOfItems]*[TotalMass]) * (1+(?GeneralMassMargin/100))" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="83" UseFont="false" UseTextAlignment="false" />
+                </Item4>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item6>
+    <Item7 Ref="84" ControlType="PageHeaderBand" Name="PageHeader1" HeightF="172.08" Dpi="96">
+      <Controls>
+        <Item1 Ref="85" ControlType="XRTable" Name="table5" SizeF="714,28.079998" LocationFloat="0,144" Dpi="96">
+          <Rows>
+            <Item1 Ref="86" ControlType="XRTableRow" Name="tableRow5" Weight="1" Dpi="96">
+              <Cells>
+                <Item1 Ref="87" ControlType="XRTableCell" Name="tableCell7" Weight="2.5529372161936" Text="Component" Dpi="96" StyleName="Microsat_TableHeader" BackColor="255,70,89,138">
+                  <StylePriority Ref="88" UseBackColor="false" />
+                </Item1>
+                <Item2 Ref="89" ControlType="XRTableCell" Name="tableCell11" Weight="1.3091985724069743" Text="(#)" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_TableHeader" BackColor="255,70,89,138">
+                  <StylePriority Ref="90" UseBackColor="false" UseTextAlignment="false" />
+                </Item2>
+                <Item3 Ref="91" ControlType="XRTableCell" Name="tableCell14" Weight="1.3091985724069743" Text="Mass excl. margin" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_TableHeader" BackColor="255,70,89,138">
+                  <StylePriority Ref="92" UseBackColor="false" UseTextAlignment="false" />
+                </Item3>
+                <Item4 Ref="93" ControlType="XRTableCell" Name="tableCell12" Weight="1.3091985724069746" Text="Mass Margin [%]" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_TableHeader" BackColor="255,70,89,138">
+                  <StylePriority Ref="94" UseBackColor="false" UseTextAlignment="false" />
+                </Item4>
+                <Item5 Ref="95" ControlType="XRTableCell" Name="tableCell8" Weight="1.3091985724069746" Text="Total Mass [kg]" TextAlignment="MiddleRight" Dpi="96" StyleName="Microsat_TableHeader" BackColor="255,70,89,138">
+                  <StylePriority Ref="96" UseBackColor="false" UseTextAlignment="false" />
+                </Item5>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+        <Item2 Ref="97" ControlType="XRLabel" Name="label3" Multiline="true" Text="label3" TextAlignment="MiddleCenter" SizeF="714,18" LocationFloat="0,126" Dpi="96" StyleName="Microsat_PageHeader" Font="Consolas, 13pt, style=Bold" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent" Borders="Top">
+          <ExpressionBindings>
+            <Item1 Ref="98" EventName="BeforePrint" PropertyName="Text" Expression="[ReportItems.Report].[DisplayName]" />
+          </ExpressionBindings>
+          <StylePriority Ref="99" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" UseBorders="false" UseTextAlignment="false" />
+        </Item2>
+        <Item3 Ref="100" ControlType="XRPanel" Name="panel1" SizeF="714,114" LocationFloat="0,0" Dpi="96" BackColor="Transparent">
+          <Controls>
+            <Item1 Ref="101" ControlType="XRPictureBox" Name="pictureBox1" ImageSource="img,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" Sizing="Squeeze" SizeF="192,108" LocationFloat="510,0" Dpi="96" />
+            <Item2 Ref="102" ControlType="XRLabel" Name="label7" Multiline="true" Text="Option   :" SizeF="96,18" LocationFloat="6,42" Dpi="96" Font="Consolas, 13pt" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <StylePriority Ref="103" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item2>
+            <Item3 Ref="104" ControlType="XRLabel" Name="label2" Multiline="true" Text="Iteration:" SizeF="96,18" LocationFloat="6,24" Dpi="96" Font="Consolas, 13pt" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <StylePriority Ref="105" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item3>
+            <Item4 Ref="106" ControlType="XRLabel" Name="label1" Multiline="true" Text="Model    :" SizeF="96,18" LocationFloat="6,6" Dpi="96" Font="Consolas, 13pt" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <StylePriority Ref="107" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item4>
+            <Item5 Ref="108" ControlType="XRLabel" Name="label6" Multiline="true" SizeF="240,18" LocationFloat="102,6" Dpi="96" Font="Consolas, 13pt" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <ExpressionBindings>
+                <Item1 Ref="109" EventName="BeforePrint" PropertyName="Text" Expression="[dyn_ModelName]" />
+              </ExpressionBindings>
+              <StylePriority Ref="110" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item5>
+            <Item6 Ref="111" ControlType="XRLabel" Name="label5" Multiline="true" SizeF="240,18" LocationFloat="102,42" Dpi="96" Font="Consolas, 13pt" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <ExpressionBindings>
+                <Item1 Ref="112" EventName="BeforePrint" PropertyName="Text" Expression="[dyn_OptionName]" />
+              </ExpressionBindings>
+              <StylePriority Ref="113" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item6>
+            <Item7 Ref="114" ControlType="XRLabel" Name="label4" Multiline="true" SizeF="240,18" LocationFloat="102,24" Dpi="96" Font="Consolas, 13pt" ForeColor="Black" BackColor="Transparent" BorderColor="Transparent">
+              <ExpressionBindings>
+                <Item1 Ref="115" EventName="BeforePrint" PropertyName="Text" Expression="[dyn_IterationName]" />
+              </ExpressionBindings>
+              <StylePriority Ref="116" UseFont="false" UseForeColor="false" UseBackColor="false" UseBorderColor="false" />
+            </Item7>
+          </Controls>
+          <StylePriority Ref="117" UseBackColor="false" UseTextAlignment="false" />
+        </Item3>
+      </Controls>
+    </Item7>
+    <Item8 Ref="118" ControlType="PageFooterBand" Name="PageFooter1" HeightF="36" Dpi="96">
+      <Controls>
+        <Item1 Ref="119" ControlType="XRPanel" Name="panel2" SizeF="714,36" LocationFloat="0,0" Dpi="96" BackColor="255,70,89,138">
+          <Controls>
+            <Item1 Ref="120" ControlType="XRPageInfo" Name="pageInfo2" PageInfo="DateTime" TextFormatString="{0:dddd d MMMM yyyy H:mm:ss}" TextAlignment="MiddleRight" SizeF="324,18" LocationFloat="384,6" Dpi="96" Font="Consolas, 13pt" ForeColor="White" Borders="None">
+              <StylePriority Ref="121" UseFont="false" UseForeColor="false" UseBorders="false" UseTextAlignment="false" />
+            </Item1>
+            <Item2 Ref="122" ControlType="XRPageInfo" Name="pageInfo1" TextAlignment="MiddleCenter" SizeF="42,18" LocationFloat="342,6" Dpi="96" Font="Consolas, 13pt" ForeColor="White" Borders="None">
+              <StylePriority Ref="123" UseFont="false" UseForeColor="false" UseBorders="false" UseTextAlignment="false" />
+            </Item2>
+          </Controls>
+          <StylePriority Ref="124" UseBackColor="false" />
+        </Item1>
+      </Controls>
+    </Item8>
+    <Item9 Ref="125" ControlType="ReportFooterBand" Name="ReportFooter1" HeightF="332" Dpi="96">
+      <Controls>
+        <Item1 Ref="126" ControlType="XRChart" Name="chart1" SizeF="714,324" LocationFloat="0,6" Dpi="96" BorderColor="Black" Borders="None">
+          <Chart Ref="127" AutoLayout="true">
+            <DataContainer Ref="128" SeriesDataMember="MainData.System" ValidateDataMembers="true">
+              <SeriesTemplate Ref="129" SeriesDataMember="MainData.System" ArgumentDataMember="MainData.Assembly" ValueDataMembersSerializable="MainData.TotalMass">
+                <View Ref="130" TypeNameSerializable="Pie3DSeriesView" />
+                <QualitativeSummaryOptions Ref="131" SummaryFunction="SUM([MainData.TotalMass])" />
+                <Label Ref="132" TypeNameSerializable="Pie3DSeriesLabel" TextPattern="{A}" />
+              </SeriesTemplate>
+            </DataContainer>
+            <Diagram Ref="133" RotationMatrixSerializable="0.999624287445061;-0.00112689058023587;-0.0273863847116493;0;-0.0174640348868546;0.74390174945262;-0.668060771671861;0;0.0211256108888005;0.668288049630511;0.743602576169303;0;0;0;0;1" TypeNameSerializable="SimpleDiagram3D" />
+            <Legend Ref="134" LegendID="-1" Visibility="False" />
+            <OptionsPrint Ref="135" ImageFormat="Metafile" />
+          </Chart>
+        </Item1>
+      </Controls>
+    </Item9>
+  </Bands>
+  <StyleSheet>
+    <Item1 Ref="136" Name="Microsat_PageHeader" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" ForeColor="Black" BackColor="White" BorderColor="White" Sides="None" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item2 Ref="137" Name="Microsat_TableHeader" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" ForeColor="White" BackColor="255,70,89,138" BorderColor="Black" Sides="None" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item3 Ref="138" Name="Microsat_Header1" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" BackColor="255,170,170,170" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item4 Ref="139" Name="Microsat_Header2" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" BackColor="255,204,204,204" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item5 Ref="140" Name="Microsat_Header3" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" BackColor="255,221,221,221" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item6 Ref="141" Name="Microsat_Header4" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" BackColor="255,238,238,238" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item7 Ref="142" Name="Microsat_Header5" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" BackColor="29,70,89,138" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item8 Ref="143" Name="Microsat_Detail" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" BackColor="White" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+    <Item9 Ref="144" Name="Microsat_Header5_Alt" BorderStyle="Inset" Padding="2,2,0,0,96" Font="Consolas, 12.75pt, charSet=0" StringFormat="Near;Center;FitBlackBox, LineLimit, NoClip;None;Character;GenericTypographic" TextAlignment="MiddleLeft" />
+  </StyleSheet>
+  <ParameterPanelLayoutItems>
+    <Item1 Ref="145" LayoutItemType="Parameter" Parameter="#Ref-3" />
+    <Item2 Ref="146" LayoutItemType="Parameter" Parameter="#Ref-4" />
+  </ParameterPanelLayoutItems>
+  <ComponentStorage>
+    <Item1 Ref="0" ObjectType="DevExpress.DataAccess.ObjectBinding.ObjectDataSource,DevExpress.DataAccess.v23.2" Name="ReportDataSource" Base64="PE9iamVjdERhdGFTb3VyY2UgTmFtZT0iUmVwb3J0RGF0YVNvdXJjZSI+PERhdGFTb3VyY2UgVHlwZT0iU3lzdGVtLkRhdGEuRGF0YVNldCwgU3lzdGVtLkRhdGEsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5IiAvPjwvT2JqZWN0RGF0YVNvdXJjZT4=" />
+  </ComponentStorage>
+  <ObjectStorage>
+    <Item1 ObjectType="DevExpress.XtraReports.Serialization.ObjectStorageInfo, DevExpress.XtraReports.v23.2" Ref="2" Content="System.Double" Type="System.Type" />
+  </ObjectStorage>
+</XtraReportsLayoutSerializer>

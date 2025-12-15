@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="20.2.8.0"
+  ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v20.2"
+  Name="ComponentOperatingTemperatureReport"
+  DisplayName="Component Operating Temperature Report"
+  Margins="50, 50, 50, 50"
+  PaperKind="A4"
+  PageWidth="827"
+  PageHeight="1169"
+  Version="20.2"
+  DataMember="TemperatureData"
+  RequestParameters="true">
+
+  <Parameters>
+    <Item1 Name="ReportTitle" Type="String" ValueInfo="Component Operating Temperature Report" Description="Report Title"/>
+  </Parameters>
+
+  <CalculatedFields>
+    <!-- Calculate hierarchy depth based on Model Code (EXACTLY like mass report) -->
+    <Item1 Name="ModelDepth" FieldType="Int32"
+      Expression="Iif(IsNullOrEmpty([Model Code]), 0,
+      Len(Replace(Replace([Model Code], '\m\\CP', ''), '\CP', '')) - Len(Replace(Replace(Replace([Model Code], '\m\\CP', ''), '\CP', ''), '.', '')))"/>
+    
+    <!-- Identify temperature parameter rows - FIXED to match your data structure -->
+    <Item2 Name="IsTemperatureRow" FieldType="Boolean"
+      Expression="Iif(Not IsNullOrEmpty([Model Code]), Contains([Model Code], 't_op.max') Or Contains([Model Code], 't_op.min'), False)"/>
+    
+    <!-- Identify mass rows to exclude them -->
+    <Item3 Name="IsMassRow" FieldType="Boolean"
+      Expression="Iif(Not IsNullOrEmpty([Model Code]), Contains([Model Code], '\m\\'), False)"/>
+    
+    <!-- Extract base model code without temperature parameter - FIXED -->
+    <Item4 Name="BaseModelCode" FieldType="String"
+      Expression="Iif(IsNullOrEmpty([Model Code]), '', Substring([Model Code], 0, 
+        Iif(Contains([Model Code], 't_op.max'), 
+            Iif(Len([Model Code]) > 9, Len([Model Code]) - 9, Len([Model Code])), 
+            Iif(Contains([Model Code], 't_op.min'),
+                Iif(Len([Model Code]) > 9, Len([Model Code]) - 9, Len([Model Code])), 
+                Iif(Contains([Model Code], '\CP'),
+                    Iif(Len([Model Code]) > 3, Len([Model Code]) - 3, Len([Model Code])), 
+                    Len([Model Code]))))))"/>
+    
+    <!-- Temperature value (EXACTLY like MassValue) - FIXED to handle any valid value -->
+    <Item5 Name="TemperatureValue" FieldType="Decimal"
+      Expression="Iif([IsTemperatureRow] And Not IsNullOrEmpty([Actual Value]), ToDecimal([Actual Value]), 0)"/>
+    
+    <!-- Extract short owner name (EXACTLY like mass report) -->
+    <Item6 Name="OwnerShort" FieldType="String"
+      Expression="Iif(Not IsNullOrEmpty([Owner]) And Contains([Owner],'[') And Contains([Owner],']'),
+        Substring([Owner], Len(Replace([Owner],'[','')) + 1, Len(Replace([Owner],']','')) - Len(Replace([Owner],'[','')) - 1), [Owner])"/>
+    
+    <!-- Temperature type for display -->
+    <Item7 Name="TemperatureType" FieldType="String"
+      Expression="Iif(Contains([Model Code],'t_op.max'), 'Max', Iif(Contains([Model Code],'t_op.min'), 'Min', ''))"/>
+    
+    <!-- Check if component has valid temperature values - FIXED to show all temperature rows -->
+    <Item8 Name="HasValidTemperature" FieldType="Boolean"
+      Expression="[IsTemperatureRow]"/>
+  </CalculatedFields>
+
+  <Bands>
+    <!-- Report Header -->
+    <Item1 ControlType="ReportHeaderBand" Name="ReportHeader" HeightF="70">
+      <Controls>
+        <Item1 ControlType="XRLabel" Name="lblTitle" LocationFloat="0,0" SizeF="727,36" Font="Arial,18pt,style=Bold" TextAlignment="TopCenter">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="?ReportTitle" />
+          </ExpressionBindings>
+        </Item1>
+        <Item2 ControlType="XRLabel" Name="lblDate" LocationFloat="0,40" SizeF="727,18" Font="Arial,9pt" TextAlignment="TopCenter">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'Generated: ' + FormatString('{0:dd MMM yyyy HH:mm}', Today())" />
+          </ExpressionBindings>
+        </Item2>
+      </Controls>
+    </Item1>
+
+    <!-- Page Header -->
+    <Item2 ControlType="PageHeaderBand" Name="PageHeader" HeightF="40">
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblHeader" LocationFloat="0,10" SizeF="727,25" Borders="Bottom" BorderWidth="2" Font="Arial,9pt,style=Bold" Padding="5,5,5,5">
+          <Rows>
+            <Item1 ControlType="XRTableRow" Name="rowHeader" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Text="Component" Weight="3.0"/>
+                <Item2 ControlType="XRTableCell" Text="Owner" Weight="0.5" TextAlignment="MiddleCenter"/>
+                <Item3 ControlType="XRTableCell" Text="Type" Weight="0.4" TextAlignment="MiddleCenter"/>
+                <Item4 ControlType="XRTableCell" Text="Temp [°C]" Weight="0.7" TextAlignment="MiddleRight"/>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item2>
+
+    <!-- Mission Level (Level 0) - Only show if not mass -->
+    <Item3 ControlType="GroupHeaderBand" Name="GroupLevel0" Level="0" HeightF="30" RepeatEveryPage="false">
+      <GroupFields>
+        <Item1 FieldName="Model Code"/>
+        <Item2 FieldName="Name"/>
+      </GroupFields>
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblLevel0" LocationFloat="0,3" SizeF="727,23" BackColor="68,114,196" ForeColor="White" Font="Arial,10.5pt,style=Bold" Padding="8,5,5,5">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Visible" Expression="[ModelDepth]==0 And Not [IsTemperatureRow] And Not [IsMassRow]"/>
+          </ExpressionBindings>
+          <Rows>
+            <Item1 ControlType="XRTableRow" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Weight="0.2" Text="▶"/>
+                <Item2 ControlType="XRTableCell" Weight="2.8">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[Name]"/>
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 ControlType="XRTableCell" Weight="0.5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShort]"/>
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 ControlType="XRTableCell" Weight="0.4">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TYPE]"/>
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 ControlType="XRTableCell" Weight="0.7" TextAlignment="MiddleRight" Text=""/>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item3>
+
+    <!-- System Level (Level 1) - Only show if not mass -->
+    <Item4 ControlType="GroupHeaderBand" Name="GroupLevel1" Level="1" HeightF="28" RepeatEveryPage="false">
+      <GroupFields>
+        <Item1 FieldName="Model Code"/>
+        <Item2 FieldName="Name"/>
+      </GroupFields>
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblLevel1" LocationFloat="20,2" SizeF="707,22" BackColor="180,198,231" Font="Arial,10pt,style=Bold" Padding="8,5,5,5">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Visible" Expression="[ModelDepth]==1 And Not [IsTemperatureRow] And Not [IsMassRow]"/>
+          </ExpressionBindings>
+          <Rows>
+            <Item1 ControlType="XRTableRow" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Weight="0.2" Text="▶"/>
+                <Item2 ControlType="XRTableCell" Weight="2.8">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[Name]"/>
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 ControlType="XRTableCell" Weight="0.5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShort]"/>
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 ControlType="XRTableCell" Weight="0.4">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TYPE]"/>
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 ControlType="XRTableCell" Weight="0.7" TextAlignment="MiddleRight" Text=""/>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item4>
+
+    <!-- Subsystem Level (Level 2) - Only show if not mass -->
+    <Item5 ControlType="GroupHeaderBand" Name="GroupLevel2" Level="2" HeightF="26" RepeatEveryPage="false">
+      <GroupFields>
+        <Item1 FieldName="Model Code"/>
+        <Item2 FieldName="Name"/>
+      </GroupFields>
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblLevel2" LocationFloat="40,2" SizeF="687,21" BackColor="217,234,211" Font="Arial,9.5pt,style=Bold" Padding="8,5,5,5">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Visible" Expression="[ModelDepth]==2 And Not [IsTemperatureRow] And Not [IsMassRow]"/>
+          </ExpressionBindings>
+          <Rows>
+            <Item1 ControlType="XRTableRow" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Weight="0.2" Text="▶"/>
+                <Item2 ControlType="XRTableCell" Weight="2.8">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[Name]"/>
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 ControlType="XRTableCell" Weight="0.5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShort]"/>
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 ControlType="XRTableCell" Weight="0.4">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TYPE]"/>
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 ControlType="XRTableCell" Weight="0.7" TextAlignment="MiddleRight" Text=""/>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item5>
+
+    <!-- Assembly Level (Level 3) - Only show if not mass -->
+    <Item6 ControlType="GroupHeaderBand" Name="GroupLevel3" Level="3" HeightF="24" RepeatEveryPage="false">
+      <GroupFields>
+        <Item1 FieldName="Model Code"/>
+        <Item2 FieldName="Name"/>
+      </GroupFields>
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblLevel3" LocationFloat="60,2" SizeF="667,20" BackColor="252,228,214" Font="Arial,9pt,style=Bold" Padding="8,5,5,5">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Visible" Expression="[ModelDepth]==3 And Not [IsTemperatureRow] And Not [IsMassRow]"/>
+          </ExpressionBindings>
+          <Rows>
+            <Item1 ControlType="XRTableRow" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Weight="0.2" Text="▶"/>
+                <Item2 ControlType="XRTableCell" Weight="2.8">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[Name]"/>
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 ControlType="XRTableCell" Weight="0.5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShort]"/>
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 ControlType="XRTableCell" Weight="0.4">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TYPE]"/>
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 ControlType="XRTableCell" Weight="0.7" TextAlignment="MiddleRight" Text=""/>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item6>
+
+    <!-- Component Level (Level 4) - Only show if not mass -->
+    <Item7 ControlType="GroupHeaderBand" Name="GroupLevel4" Level="4" HeightF="24" RepeatEveryPage="false">
+      <GroupFields>
+        <Item1 FieldName="Model Code"/>
+        <Item2 FieldName="Name"/>
+      </GroupFields>
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblLevel4" LocationFloat="80,2" SizeF="647,20" BackColor="242,242,242" Font="Arial,9pt,style=Bold" Padding="8,5,5,5">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Visible" Expression="[ModelDepth]==4 And Not [IsTemperatureRow] And Not [IsMassRow]"/>
+          </ExpressionBindings>
+          <Rows>
+            <Item1 ControlType="XRTableRow" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Weight="0.2" Text="▶"/>
+                <Item2 ControlType="XRTableCell" Weight="2.8">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[Name]"/>
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 ControlType="XRTableCell" Weight="0.5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShort]"/>
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 ControlType="XRTableCell" Weight="0.4">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TYPE]"/>
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 ControlType="XRTableCell" Weight="0.7" TextAlignment="MiddleRight" Text=""/>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item7>
+
+    <!-- Detail Band - Shows individual temperature specifications -->
+    <Item8 ControlType="DetailBand" Name="Detail" HeightF="20">
+      <Controls>
+        <Item1 ControlType="XRTable" Name="tblDetail" LocationFloat="100,0" SizeF="627,18" Font="Arial,8pt" Padding="8,5,5,5" Borders="Bottom" BorderColor="245,245,245">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Visible" Expression="[HasValidTemperature]"/>
+          </ExpressionBindings>
+          <Rows>
+            <Item1 ControlType="XRTableRow" Name="rowDetail" Weight="1">
+              <Cells>
+                <Item1 ControlType="XRTableCell" Weight="3.0">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="'   ◆ ' + [TemperatureType] + ' Operating Temp'"/>
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 ControlType="XRTableCell" Weight="0.5">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[OwnerShort]"/>
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 ControlType="XRTableCell" Weight="0.4">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TYPE]"/>
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 ControlType="XRTableCell" Weight="0.7" TextAlignment="MiddleRight" TextFormatString="{0} °C">
+                  <ExpressionBindings>
+                    <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[TemperatureValue]"/>
+                  </ExpressionBindings>
+                </Item4>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item8>
+
+    <!-- Page Footer -->
+    <Item9 ControlType="PageFooterBand" Name="PageFooter" HeightF="30">
+      <Controls>
+        <Item1 ControlType="XRPageInfo" Name="pageInfo" LocationFloat="0,5" SizeF="300,20" Font="Arial,8pt" PageInfo="NumberOfTotal" Format="Page {0} of {1}"/>
+        <Item2 ControlType="XRPageInfo" Name="printDate" LocationFloat="527,5" SizeF="200,20" Font="Arial,8pt" TextAlignment="TopRight" PageInfo="DateTime" Format="{0:dd/MM/yyyy HH:mm}"/>
+      </Controls>
+    </Item9>
+  </Bands>
+</XtraReportsLayoutSerializer>

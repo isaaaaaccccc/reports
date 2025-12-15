@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="23.2.5.0" Ref="1"
+  ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v23.2, Version=23.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a"
+  Name="PowerBudgetReport" DisplayName="Power Budget per Equipment"
+  DataMember="MainData" DataSource="#Ref-0" Dpi="96" PageWidth="716" PageHeight="898" PaperKind="Custom"
+  Margins="0,0,0,0">
+
+  <Bands>
+    <Item1 Ref="2" ControlType="TopMarginBand" Name="TopMargin1" HeightF="0" />
+    <Item2 Ref="3" ControlType="BottomMarginBand" Name="BottomMargin1" HeightF="0" />
+
+    <!-- Page Header -->
+    <Item3 Ref="4" ControlType="PageHeaderBand" Name="PageHeader1" HeightF="60">
+      <Controls>
+        <Item1 Ref="5" ControlType="XRLabel" Name="title" Text="Power Budget per Equipment"
+          Font="Consolas, 14pt, style=Bold" BoundsF="0,0,716,24" TextAlignment="MiddleLeft" />
+
+        <Item2 Ref="6" ControlType="XRTable" Name="hdrTable" BoundsF="0,30,716,30">
+          <Rows>
+            <Item1 Ref="7" ControlType="XRTableRow" Name="hdrRow" Weight="1">
+              <Cells>
+                <Item1 Ref="8" ControlType="XRTableCell" Text="Component" Weight="3.5" />
+                <Item2 Ref="9" ControlType="XRTableCell" Text="Qty" Weight="0.6" TextAlignment="MiddleRight" />
+                <Item3 Ref="10" ControlType="XRTableCell" Text="Margin [%]" Weight="0.8" TextAlignment="MiddleRight" />
+                <Item4 Ref="11" ControlType="XRTableCell" Text="Peak w/o" Weight="1.0" TextAlignment="MiddleRight" />
+                <Item5 Ref="12" ControlType="XRTableCell" Text="Peak w/" Weight="1.0" TextAlignment="MiddleRight" />
+                <Item6 Ref="13" ControlType="XRTableCell" Text="Avg w/o" Weight="1.0" TextAlignment="MiddleRight" />
+                <Item7 Ref="14" ControlType="XRTableCell" Text="Avg w/" Weight="1.0" TextAlignment="MiddleRight" />
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item2>
+      </Controls>
+    </Item3>
+
+    <!-- Group Header: Mode -->
+    <Item4 Ref="15" ControlType="GroupHeaderBand" Name="GroupHeaderMode" HeightF="24">
+      <GroupFields>
+        <Item1 Ref="16" FieldName="Mode" />
+      </GroupFields>
+      <Controls>
+        <Item1 Ref="17" ControlType="XRLabel" Name="modeLabel"
+          BoundsF="0,0,716,24" Font="Consolas, 12pt, style=Bold">
+          <ExpressionBindings>
+            <Item1 Ref="18" EventName="BeforePrint" PropertyName="Text" Expression="[Mode]" />
+          </ExpressionBindings>
+        </Item1>
+      </Controls>
+    </Item4>
+
+    <!-- Detail -->
+    <Item5 Ref="19" ControlType="DetailBand" Name="Detail1" HeightF="20">
+      <Controls>
+        <Item1 Ref="20" ControlType="XRTable" Name="detailTable" BoundsF="0,0,716,20">
+          <Rows>
+            <Item1 Ref="21" ControlType="XRTableRow" Name="detailRow" Weight="1"
+                  EvenStyleName="RowEven" OddStyleName="RowOdd">
+              <Cells>
+                <Item1 Ref="22" ControlType="XRTableCell" Weight="3.5">
+                  <ExpressionBindings>
+                    <Item1 Ref="23" EventName="BeforePrint" PropertyName="Text" Expression="[Component]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="24" ControlType="XRTableCell" Weight="0.6" TextAlignment="MiddleRight">
+                  <ExpressionBindings>
+                    <Item1 Ref="25" EventName="BeforePrint" PropertyName="Text" Expression="[Quantity]" />
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 Ref="26" ControlType="XRTableCell" Weight="0.8" TextAlignment="MiddleRight" TextFormatString="{0:f0}">
+                  <ExpressionBindings>
+                    <Item1 Ref="27" EventName="BeforePrint" PropertyName="Text" Expression="[ComponentMarginPercent]" />
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 Ref="28" ControlType="XRTableCell" Weight="1.0" TextAlignment="MiddleRight" TextFormatString="{0:f2}">
+                  <ExpressionBindings>
+                    <Item1 Ref="29" EventName="BeforePrint" PropertyName="Text" Expression="[PeakNoMargin]" />
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 Ref="30" ControlType="XRTableCell" Weight="1.0" TextAlignment="MiddleRight" TextFormatString="{0:f2}">
+                  <ExpressionBindings>
+                    <Item1 Ref="31" EventName="BeforePrint" PropertyName="Text" Expression="[PeakWithMargin]" />
+                  </ExpressionBindings>
+                </Item5>
+                <Item6 Ref="32" ControlType="XRTableCell" Weight="1.0" TextAlignment="MiddleRight" TextFormatString="{0:f2}">
+                  <ExpressionBindings>
+                    <Item1 Ref="33" EventName="BeforePrint" PropertyName="Text" Expression="[AvgNoMargin]" />
+                  </ExpressionBindings>
+                </Item6>
+                <Item7 Ref="34" ControlType="XRTableCell" Weight="1.0" TextAlignment="MiddleRight" TextFormatString="{0:f2}">
+                  <ExpressionBindings>
+                    <Item1 Ref="35" EventName="BeforePrint" PropertyName="Text" Expression="[AvgWithMargin]" />
+                  </ExpressionBindings>
+                </Item7>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+
+      <!-- Hide subtotal rows if you later add them differently; currently all rows show -->
+    </Item5>
+  </Bands>
+
+  <StyleSheet>
+    <Item1 Ref="200" Name="RowEven" BackColor="White" Font="Consolas, 10pt" Padding="4,2,0,0,96" />
+    <Item2 Ref="201" Name="RowOdd" BackColor="240,248,255" Font="Consolas, 10pt" Padding="4,2,0,0,96" />
+  </StyleSheet>
+
+  <ComponentStorage>
+    <Item1 Ref="0" ObjectType="DevExpress.DataAccess.ObjectBinding.ObjectDataSource,DevExpress.DataAccess.v23.2"
+      Name="ReportDataSource"
+      Base64="PE9iamVjdERhdGFTb3VyY2UgTmFtZT0iUmVwb3J0RGF0YVNvdXJjZSI+PERhdGFTb3VyY2UgVHlwZT0iU3lzdGVtLkRhdGEuRGF0YVNldCwgU3lzdGVtLkRhdGEsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5IiAvPjwvT2JqZWN0RGF0YVNvdXJjZT4=" />
+  </ComponentStorage>
+</XtraReportsLayoutSerializer>

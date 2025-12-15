@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="20.2.8.0" Ref="1"
+  ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v20.2"
+  Name="SimpleModelListReport"
+  DisplayName="Simple Model List Report"
+  Margins="50, 50, 50, 50"
+  PaperKind="A4"
+  PageWidth="827"
+  PageHeight="1169"
+  Version="20.2"
+  DataMember="ModelList"
+  RequestParameters="false">
+  <Bands>
+    <Item1 Ref="2" ControlType="ReportHeaderBand" Name="ReportHeader" HeightF="60">
+      <Controls>
+        <Item1 Ref="3" ControlType="XRLabel"
+          Name="lblTitle"
+          LocationFloat="0, 10"
+          SizeF="727, 30"
+          Font="Arial, 16pt, style=Bold"
+          TextAlignment="TopCenter"
+          Text="Engineering Models - Database List" />
+      </Controls>
+    </Item1>
+    <Item2 Ref="4" ControlType="DetailBand" Name="Detail" HeightF="620">
+      <Controls>
+        <Item1 Ref="5" ControlType="XRLabel"
+          Name="txtModelList"
+          LocationFloat="0, 0"
+          SizeF="727, 600"
+          Font="Courier New, 8pt"
+          Padding="10,10,10,10"
+          Borders="All"
+          BorderWidth="1"
+          CanGrow="true"
+          Multiline="true"
+          TextAlignment="TopLeft">
+          <ExpressionBindings>
+            <Item1 EventName="BeforePrint" PropertyName="Text" Expression="[ModelListText]" />
+          </ExpressionBindings>
+        </Item1>
+      </Controls>
+    </Item2>
+    <Item3 Ref="6" ControlType="PageFooterBand" Name="PageFooter" HeightF="30">
+      <Controls>
+        <Item1 Ref="7" ControlType="XRPageInfo"
+          Name="pageInfo"
+          LocationFloat="0, 5"
+          SizeF="300, 20"
+          Font="Arial, 8pt"
+          TextAlignment="TopLeft"
+          PageInfo="NumberOfTotal"
+          Format="Page {0} of {1}" />
+        <Item2 Ref="8" ControlType="XRPageInfo"
+          Name="printDate"
+          LocationFloat="527, 5"
+          SizeF="200, 20"
+          Font="Arial, 8pt"
+          TextAlignment="TopRight"
+          PageInfo="DateTime"
+          Format="{0:dd/MM/yyyy HH:mm}" />
+      </Controls>
+    </Item3>
+  </Bands>
+</XtraReportsLayoutSerializer>
